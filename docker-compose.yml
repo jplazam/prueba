@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  api:
+    build: ./api
+    container_name: api_express
+    ports:
+      - "${API_PORT}:3000"
+    volumes:
+      - ./api:/usr/src/app
+    depends_on:
+      - mongo
+    environment:
+    - MONGO_URI=${MONGO_URI}
+
+  mongo:
+    image: mongo:6.0
+    container_name: mongo_db
+    ports:
+      - "${MONGO_PORT}:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
