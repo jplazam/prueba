@@ -1,5 +1,6 @@
 ## Configuración
 
+.env:
 ```bash
 API_PORT=3000
 MONGO_PORT=27017
